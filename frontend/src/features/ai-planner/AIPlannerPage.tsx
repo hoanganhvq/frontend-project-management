@@ -16,6 +16,7 @@ import { StatusBadge } from '../../components/ui/StatusBadge'
 import { TASK_PHASES, taskPhaseLabel, type TaskPhase } from '../../types/domain'
 import { planSimpleWaterfall } from './simpleWaterfall.js'
 import { DraftPlanPreview } from './DraftPlanPreview'
+import { PrerequisitePicker } from './PrerequisitePicker'
 import './AIPlannerPage.css'
 
 function durationDays(start?: string, end?: string) {
@@ -601,7 +602,7 @@ export function AIPlannerPage() {
                       {listedMembers.length ? <div className="planner-member-picker__list planner-member-picker__list--compact">{listedMembers.map((member) => <label className="planner-member-option" key={member.id}><input type="checkbox" checked={!!task.assigneeIds?.includes(member.id)} onChange={() => toggleTaskAssignee(taskIndex, member.id)} /><span><strong>{member.name}</strong><small>{member.position || `Member #${member.id}`}</small></span></label>)}</div> : <p className="planner-assignment-empty">Search for available team members above.</p>}
                     </fieldset>
                     <Select id={`ai-task-parent-${taskIndex}`} label="Parent task" value={task.parentTitle ?? ''} onChange={event => patchTask(taskIndex, { parentTitle: event.target.value || null })} options={[{ value: '', label: 'No parent' }, ...Array.from(new Set([...tasks.filter(candidate => candidate.title !== task.title).map(candidate => candidate.title), ...(task.parentTitle ? [task.parentTitle] : [])])).map(title => ({ value: title, label: tasks.some(candidate => candidate.title === title) ? title : `${title} (missing)` }))]} disabled={working !== 'idle'} />
-                    <label className="planner-edit-field" htmlFor={`ai-task-dependencies-${taskIndex}`}><span>Prerequisites</span><select className="planner-requirement-select" id={`ai-task-dependencies-${taskIndex}`} multiple size={Math.min(6, Math.max(2, tasks.length - 1))} value={task.dependsOnTitles ?? []} onChange={event => patchTask(taskIndex, { dependsOnTitles: Array.from(event.target.selectedOptions, option => option.value) })} disabled={working !== 'idle'}>{Array.from(new Set([...tasks.filter(candidate => candidate.title !== task.title).map(candidate => candidate.title), ...(task.dependsOnTitles ?? [])])).map(title => <option key={title} value={title}>{title}{tasks.some(candidate => candidate.title === title) ? '' : ' (missing)'}</option>)}</select><small>Select the work that must finish first. Clear incorrect references; use Ctrl/Cmd for multiple selections.</small></label>
+                    <div className="planner-edit-field"><PrerequisitePicker id={`ai-task-dependencies-${taskIndex}`} tasks={tasks} taskIndex={taskIndex} value={task.dependsOnTitles ?? []} onChange={value => patchTask(taskIndex, { dependsOnTitles: value })} disabled={working !== 'idle'} /></div>
                   </div>
                 </details>
               })}
