@@ -329,7 +329,9 @@ kbd { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-line
 .task-detail-hero { display: flex; align-items: center; justify-content: space-between; min-width: 0; padding: clamp(var(--space-5), 4vw, var(--space-8)); gap: var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--color-surface), var(--color-accent-wash)); box-shadow: var(--shadow-panel); }
 .task-detail-hero__copy { min-width: 0; }
 .task-detail-hero__copy h1 { max-width: 100%; overflow: hidden; margin: 0; color: var(--color-ink); font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 760; letter-spacing: -.045em; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
-.task-description-panel { display: grid; padding: clamp(var(--space-4), 2.5vw, var(--space-6)); gap: var(--space-4); }
+.task-planning-panel, .task-description-panel { display: grid; padding: clamp(var(--space-4), 2.5vw, var(--space-6)); gap: var(--space-4); }
+.task-planning-panel h2 { margin: 0; color: var(--color-ink); font-size: var(--font-size-lg); }
+.task-planning-panel p { margin: 0; color: var(--color-ink-soft); font-size: var(--font-size-sm); line-height: 1.75; overflow-wrap: anywhere; white-space: pre-wrap; }
 .task-description-panel__heading { display: flex; align-items: center; gap: var(--space-3); }
 .task-description-panel__heading .page-header__eyebrow { margin-bottom: var(--space-1); }
 .task-description-panel__heading h2 { margin: 0; color: var(--color-ink); font-size: var(--font-size-lg); }

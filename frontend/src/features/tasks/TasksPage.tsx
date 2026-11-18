@@ -222,7 +222,7 @@ export function TaskDetailPage({ id }: { id: number }) {
         <div className="task-detail-fact"><span>Schedule</span><strong>{formatDateRange(task.startDate, task.endDate)}</strong></div>
       </div>
     </section>
-    {(task.deliverable || !!task.requirementIds?.length) && <section className="content-panel" aria-label="Planning details"><h2>Deliverable & requirements</h2>{task.deliverable && <p>{task.deliverable}</p>}{!!task.requirementIds?.length && <p>Requirements: {task.requirementIds.join(', ')}</p>}</section>}
+    {(task.deliverable || !!task.requirementIds?.length) && <section className="task-planning-panel content-panel" aria-label="Planning details"><h2>Deliverable & requirements</h2>{task.deliverable && <p>{task.deliverable}</p>}{!!task.requirementIds?.length && <p>Requirements: {task.requirementIds.join(', ')}</p>}</section>}
     <section className="task-description-panel content-panel" aria-labelledby="task-description-heading"><div className="task-description-panel__heading"><span className="task-description-panel__icon"><Icon name="list" /></span><div><p className="page-header__eyebrow">TASK BRIEF</p><h2 id="task-description-heading">Description</h2></div></div><div className="task-description-panel__body">{task.description?.trim() || 'No description has been added for this task yet.'}</div></section>
     <section className="task-relations content-panel" aria-labelledby="task-relations-heading">
       <div className="task-relations__heading"><div><p className="page-header__eyebrow">COLLABORATION</p><h2 id="task-relations-heading">People & dependencies</h2></div><span className="task-overview__hint">Manage ownership and task order</span></div>
