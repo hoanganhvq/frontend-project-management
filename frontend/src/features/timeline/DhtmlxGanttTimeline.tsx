@@ -48,7 +48,7 @@ function taskColor(task: Task): string {
 export function DhtmlxGanttTimeline({ projectName, tasks, milestones, zoom, anchorDate, focusToday, editable, canEditSchedule, permissionLoading, permissionError, savingChanges, canUndo, hasPendingChanges, onEdit, onUndo, onCancel, onSave, onTaskSelect, onUpdateTask }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
   const ganttRef = useRef<ReturnType<typeof Gantt.getGanttInstance> | null>(null)
-  const taskIdsByGanttIdRef = useRef(new Map<string | number, number>())
+  const taskIdsByGanttIdRef = useRef(new Map<string, number>())
   const editableRef = useRef(editable)
   const onTaskSelectRef = useRef(onTaskSelect)
   const onUpdateTaskRef = useRef(onUpdateTask)
@@ -58,7 +58,12 @@ export function DhtmlxGanttTimeline({ projectName, tasks, milestones, zoom, anch
   const previewDays = zoom === 'day' ? 14 : zoom === 'week' ? 56 : 180
   const previewEnd = useMemo(() => addCalendarDays(anchorDate, previewDays), [anchorDate, previewDays])
 
-  taskIdsByGanttIdRef.current = new Map(tasks.filter((task) => mapped.tasks.some((ganttTask) => ganttTask.id === task.id)).map((task) => [task.id, task.id]))
+  // Gantt events can read IDs from DOM attributes, which are strings.
+  const taskIdsByGanttId = new Map<string, number>()
+  for (const task of mapped.tasks) {
+    if (typeof task.id === 'number') taskIdsByGanttId.set(String(task.id), task.id)
+  }
+  taskIdsByGanttIdRef.current = taskIdsByGanttId
 
   useEffect(() => { editableRef.current = editable; onTaskSelectRef.current = onTaskSelect; onUpdateTaskRef.current = onUpdateTask }, [editable, onTaskSelect, onUpdateTask])
 
@@ -108,14 +113,14 @@ export function DhtmlxGanttTimeline({ projectName, tasks, milestones, zoom, anch
 
     const eventIds: string[] = []
     eventIds.push(gantt.attachEvent('onTaskClick', (id) => {
-      const taskId = taskIdsByGanttIdRef.current.get(id)
+      const taskId = taskIdsByGanttIdRef.current.get(String(id))
       if (!editableRef.current && taskId !== undefined) onTaskSelectRef.current(taskId)
       return true
     }))
     eventIds.push(gantt.attachEvent('onAfterTaskDrag', (id, mode) => {
       if (!editableRef.current) return
       if (mode !== 'move' && mode !== 'resize') return
-      const taskId = taskIdsByGanttIdRef.current.get(id)
+      const taskId = taskIdsByGanttIdRef.current.get(String(id))
       if (taskId === undefined) return
       const task = gantt.getTask(id)
       if (!task.start_date || !task.end_date) return

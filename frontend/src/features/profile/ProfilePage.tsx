@@ -72,13 +72,13 @@ export function ProfilePage() {
         <div><dt>System role</dt><dd>{user.role}</dd></div>
       </dl>
       {notice && <p className="team-members-feedback team-members-feedback--success" role="status">{notice}</p>}
-      {editing && <form className="form-grid" onSubmit={(event) => void saveProfile(event)}>
+      {editing && <form className="form-grid profile-card__form" onSubmit={(event) => void saveProfile(event)}>
         <FormField label="Full name" htmlFor="profile-name" required><Input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} required maxLength={100} /></FormField>
         <FormField label="Email address" htmlFor="profile-email" required><Input id="profile-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={150} /></FormField>
         <FormField label="Position" htmlFor="profile-position"><Input id="profile-position" value={position} onChange={(event) => setPosition(event.target.value)} maxLength={100} /></FormField>
         <FormField label="Profile photo" htmlFor="profile-avatar" hint="Choose an image file for your account photo."><Input id="profile-avatar" type="file" accept="image/*" onChange={(event) => setAvatar(event.target.files?.[0] ?? null)} /></FormField>
         {error && <p className="team-members-feedback team-members-feedback--error" role="alert">{error}</p>}
-        <div className="dialog__actions"><Button type="button" variant="secondary" disabled={busy} onClick={() => setEditing(false)}>Cancel</Button><Button type="submit" variant="primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</Button></div>
+        <div className="profile-card__form-actions"><Button type="button" variant="secondary" disabled={busy} onClick={() => setEditing(false)}>Cancel</Button><Button type="submit" variant="primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</Button></div>
       </form>}
       {!editing && <p className="profile-card__note">Your name, email, position, and profile photo can be updated on the server. System role and password are not editable here.</p>}
     </section>
